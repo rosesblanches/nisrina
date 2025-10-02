@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh Modal Interaktif dengan Logo</title>
+    <style>
+        /* 1. Styling Dasar & Overlay */
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            /* Secara default tersembunyi */
+        }
+
+        /* 2. Styling Kotak Modal */
+        .modal-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            max-width: 500px;
+            z-index: 101;
+            /* Secara default tersembunyi */
+            text-align: center; /* Membuat konten di tengah */
+        }
+
+        /* Styling untuk logo di dalam modal */
+        .modal-logo {
+            max-width: 150px; /* Ukuran maksimal logo */
+            margin-bottom: 20px; /* Jarak antara logo dan judul */
+        }
+        
+        .modal-box h2 {
+            margin-top: 0; /* Menghilangkan margin atas pada judul */
+        }
+
+        /* 3. Tombol Tutup */
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        
+        /* 4. Utility class untuk menyembunyikan elemen */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Membuat Modal Interaktif</h1>
+    <p>Klik tombol di bawah untuk menampilkan modal dengan logo Universitas Telkom.</p>
+    
+    <!-- Tombol untuk membuka modal -->
+    <button class="open-modal-btn">Buka Modal</button>
+
+    <!-- Overlay (latar belakang gelap) -->
+    <div class="modal-overlay hidden"></div>
+
+    <!-- Konten Modal -->
+    <div class="modal-box hidden">
+        <!-- Tombol untuk menutup modal -->
+        <button class="close-button">&times;</button>
+        
+        <!-- LOGO DITAMBAHKAN DI SINI -->
+        <img src="https://th.bing.com/th/id/R.a952988e66fcd925bb06937d78f4e332?rik=LaYCNjs5VwW1Rw&riu=http%3a%2f%2f1.bp.blogspot.com%2f-ARAkn0S8-AI%2fVBNPZiToXVI%2fAAAAAAAAAN8%2ff26zfepMiqg%2fs1600%2fGambar%252BLogo%252BUniversitas%252BTelkom%252Bby%252Blogo.bullgallery.com.png&ehk=9TaJy3tN6iV985vXWMg2l8jpOHOHU5RG%2f4lTEgO2YtM%3d&risl=&pid=ImgRaw&r=0 alt="Logo Universitas Telkom" class="modal-logo">
+
+        <!-- KONTEN JUDUL DIUBAH DI SINI -->
+        <h2>Universitas Telkom</h2>
+        
+        <p>Ini adalah contoh bagaimana logo dan caption ditampilkan di dalam jendela modal.</p>
+    </div>
+
+    <script>
+        // 1. Pilih semua elemen yang dibutuhkan
+        const openModalBtn = document.querySelector('.open-modal-btn');
+        const modalOverlay = document.querySelector('.modal-overlay');
+        const modalBox = document.querySelector('.modal-box');
+        const closeButton = document.querySelector('.close-button');
+
+        // 2. Fungsi untuk membuka modal
+        const openModal = function() {
+            modalOverlay.classList.remove('hidden');
+            modalBox.classList.remove('hidden');
+        };
+
+        // 3. Fungsi untuk menutup modal
+        const closeModal = function() {
+            modalOverlay.classList.add('hidden');
+            modalBox.classList.add('hidden');
+        };
+
+        // 4. Tambahkan Event Listener
+        // Buka modal saat tombol "Buka Modal" di-klik
+        openModalBtn.addEventListener('click', openModal);
+
+        // Tutup modal saat tombol close (X) di-klik
+        closeButton.addEventListener('click', closeModal);
+
+        // Tutup modal saat overlay (area di luar modal) di-klik
+        modalOverlay.addEventListener('click', closeModal);
+
+        // Bonus: Tutup modal saat tombol "Escape" di keyboard ditekan
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !modalBox.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>

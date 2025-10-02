@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakaian Adat - Kebudayaan Dunia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #f7971e, #ffd200, #ffb347, #ff8c42, #ff6f00, #feca57);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(255, 111, 0, 0.3), rgba(255, 111, 0, 0.2));
+            backdrop-filter: blur(15px);
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(45deg, #f7971e, #ffd200, #ffb347, #ff8c42);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGradient 4s ease infinite;
+        }
+
+        @keyframes textGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        nav {
+            position: relative;
+            z-index: 1;
+            margin-top: 1rem;
+        }
+
+        nav a {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0 8px 8px 0;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .current-page {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%) !important;
+            transform: scale(1.1);
+        }
+
+        main {
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .clothing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .clothing-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            animation: slideIn 0.8s ease-out;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .clothing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(31, 38, 135, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .clothing-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ff6f00, #f7971e, #ffd200);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGradient 4s ease infinite;
+        }
+
+        .clothing-card .clothing-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg) scale(1); }
+            33% { transform: rotate(3deg) scale(1.05); }
+            66% { transform: rotate(-2deg) scale(1.02); }
+        }
+
+        .clothing-card img {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .clothing-card img:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .clothing-card p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .origin-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff8c42, #feca57);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-element {
+            position: absolute;
+            animation: floatingElement 15s infinite ease-in-out;
+            opacity: 0.15;
+            font-size: 2.5rem;
+        }
+
+        @keyframes floatingElement {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .floating-element:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 25%; right: 15%; animation-delay: 3s; }
+        .floating-element:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 6s; }
+        .floating-element:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 9s; }
+        .floating-element:nth-child(5) { top: 50%; left: 5%; animation-delay: 12s; }
+
+        footer {
+            background: linear-gradient(135deg, rgba(255, 111, 0, 0.3), rgba(255, 111, 0, 0.2));
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            nav a { margin: 5px; padding: 10px 15px; }
+            .clothing-grid { grid-template-columns: 1fr; }
+            .clothing-card { padding: 25px 20px; }
+            .clothing-card h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element">👘</div>
+        <div class="floating-element">👗</div>
+        <div class="floating-element">🥻</div>
+        <div class="floating-element">✨</div>
+        <div class="floating-element">🌟</div>
+    </div>
+
+    <header>
+        <h1>Pakaian Adat Dunia</h1>
+        <nav>
+            <a href="Beranda.html" class="current-page">Beranda</a>
+            <a href="Tarian Tradisional.html">Tari</a>
+            <a href="Makanan Tradisional.html">Makanan</a>
+            <a href="Musik Tradisional.html">Musik</a>
+            <a href="Pakaian Adat.html">Pakaian</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="clothing-grid">
+            <div class="clothing-card">
+                <span class="clothing-icon">👘</span>
+                <div class="origin-tag">Jepang</div>
+                <h2>Kimono</h2>
+                <img src="Kimono.jpg" alt="Kimono">
+                <p>Pakaian tradisional Jepang untuk acara khusus. Busana elegan yang melambangkan keanggunan dan kesederhanaan, dengan motif dan warna yang memiliki makna filosofis mendalam dalam budaya Jepang.</p>
+            </div>
+
+            <div class="clothing-card">
+                <span class="clothing-icon">🥻</span>
+                <div class="origin-tag">Indonesia</div>
+                <h2>Kebaya</h2>
+                <img src="Kebaya.jpg" alt="Kebaya">
+                <p>Pakaian adat Indonesia yang elegan dan klasik. Busana tradisional yang mencerminkan kehalusan budi pekerti wanita Indonesia, dengan detail bordir yang indah dan potongan yang anggun.</p>
+            </div>
+
+            <div class="clothing-card">
+                <span class="clothing-icon">👗</span>
+                <div class="origin-tag">Korea</div>
+                <h2>Hanbok</h2>
+                <img src="Hanbok.jpg" alt="Hanbok">
+                <p>Pakaian tradisional Korea yang penuh warna. Busana dengan garis-garis yang mengalir indah, menggambarkan keharmonisan antara manusia dan alam, serta mencerminkan status sosial dan estetika Korea klasik.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Kebudayaan Dunia | Melestarikan Kemegahan Busana Tradisional 👘✨</p>
+    </footer>
+</body>
+</html>

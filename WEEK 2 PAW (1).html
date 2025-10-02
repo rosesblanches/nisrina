@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh Modal Interaktif</title>
+    <style>
+        /* 1. Styling Dasar & Overlay */
+        body {
+            font-family: sans-serif;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+        }
+
+        /* 2. Styling Kotak Modal */
+        .modal-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            max-width: 500px;
+            z-index: 101;
+            text-align: center;
+        }
+
+        /* Styling Gambar di Modal */
+        .modal-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 3. Tombol Tutup */
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        
+        /* 4. Utility class untuk menyembunyikan elemen */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Membuat Modal Interaktif</h1>
+    <p>Klik tombol di bawah untuk membuka jendela modal.</p>
+    
+    <!-- Tombol untuk membuka modal -->
+    <button class="open-modal-btn">Buka Modal</button>
+
+    <!-- Overlay (latar belakang gelap) -->
+    <div class="modal-overlay hidden"></div>
+
+    <!-- Konten Modal -->
+    <div class="modal-box hidden">
+        <!-- Tombol untuk menutup modal -->
+        <button class="close-button">&times;</button>
+        <h2>Ini adalah Jendela Modal</h2>
+        <p>Ini adalah konten di dalam modal. Anda bisa meletakkan formulir, informasi penting, atau gambar di sini.</p>
+        <!-- Tambahan Gambar -->
+        <img src="Logo Telkom University.png" alt="Logo Telkom University.png">
+    </div>
+
+    <script>
+        // 1. Pilih semua elemen yang dibutuhkan
+        const openModalBtn = document.querySelector('.open-modal-btn');
+        const modalOverlay = document.querySelector('.modal-overlay');
+        const modalBox = document.querySelector('.modal-box');
+        const closeButton = document.querySelector('.close-button');
+
+        // 2. Fungsi untuk membuka modal
+        const openModal = function() {
+            modalOverlay.classList.remove('hidden');
+            modalBox.classList.remove('hidden');
+        };
+
+        // 3. Fungsi untuk menutup modal
+        const closeModal = function() {
+            modalOverlay.classList.add('hidden');
+            modalBox.classList.add('hidden');
+        };
+
+        // 4. Tambahkan Event Listener
+        openModalBtn.addEventListener('click', openModal);
+        closeButton.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', closeModal);
+
+        // Bonus: Tutup modal saat tombol "Escape" ditekan
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !modalBox.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
